@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Search Bar -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1 class="brand-title">Skylight</h1>
+      </div>
+
+      <form class="search-form" id="search-form" role="search">
+        <label class="search-label" for="city-input">Search city</label>
+        <div class="search-controls">
+          <input
+            type="text"
+            id="city-input"
+            class="search-input"
+            name="city"
+            placeholder="e.g. Tokyo, London, Seattle"
+            aria-label="Search for a city"
+            autocomplete="off"
+          >
+          <button type="submit" class="search-button">Search</button>
+        </div>
+      </form>
+    </header>
+
+    <main class="weather-main">
+      <!-- Current Weather Card -->
+      <section class="current-card" aria-labelledby="current-city-heading">
+        <div class="current-info">
+          <div class="location-row">
+            <span class="location-pin" aria-hidden="true">📍</span>
+            <h2 id="current-city-heading" class="current-city">Seattle, USA</h2>
+            <span class="current-date" id="current-date">Friday, January 4</span>
+          </div>
+
+          <div class="temp-block">
+            <p class="current-temp" id="current-temp">
+              16<span class="temp-unit">°C</span>
+            </p>
+            <p class="current-condition" id="current-condition">Passing Storm with Rain</p>
+          </div>
+
+          <dl class="current-metrics">
+            <div class="metric-item">
+              <dt class="metric-label">
+                <span aria-hidden="true">💨</span> Wind
+              </dt>
+              <dd class="metric-value" id="current-wind">14 km/h</dd>
+            </div>
+            <div class="metric-item">
+              <dt class="metric-label">
+                <span aria-hidden="true">💧</span> Humidity
+              </dt>
+              <dd class="metric-value" id="current-humidity">72%</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="current-visual" aria-hidden="true">
+          <div class="visual-glow"></div>
+          <span class="current-icon" id="current-icon">⛈️</span>
+        </div>
+      </section>
+
+      <!-- Feedback line for future JS search messages -->
+      <p class="status-message" id="status-message" role="status" aria-live="polite">
+        Showing sample forecast data.
+      </p>
+
+      <!-- 7-Day Forecast Row -->
+      <section class="forecast-section" aria-labelledby="forecast-heading">
+        <div class="section-header">
+          <h2 id="forecast-heading" class="section-title">7-Day Forecast</h2>
+          <span class="section-hint">Scroll to see more on small screens</span>
+        </div>
+
+        <div class="forecast-row" id="forecast-row">
+          <article class="forecast-card forecast-card--today">
+            <h3 class="forecast-day">Fri</h3>
+            <span class="forecast-icon" role="img" aria-label="Thunderstorm">⛈️</span>
+            <p class="forecast-label">Storm</p>
+            <p class="forecast-temps">
+              <span class="temp-max">18°</span>
+              <span class="temp-min">11°</span>
+            </p>
+          </article>
+
+          <article class="forecast-card">
+            <h3 class="forecast-day">Sat</h3>
+            <span class="forecast-icon" role="img" aria-label="Sunny">☀️</span>
+            <p class="forecast-label">Sunny</p>
+            <p class="forecast-temps">
+              <span class="temp-max">24°</span>
+              <span class="temp-min">14°</span>
+            </p>
+          </article>
+
+          <article class="forecast-card">
+            <h3 class="forecast-day">Sun</h3>
+            <span class="forecast-icon" role="img" aria-label="Partly cloudy">⛅</span>
+            <p class="forecast-label">Partly Cloudy</p>
+            <p class="forecast-temps">
+              <span class="temp-max">22°</span>
+              <span class="temp-min">13°</span>
+            </p>
+          </article>
+
+          <article class="forecast-card">
+            <h3 class="forecast-day">Mon</h3>
+            <span class="forecast-icon" role="img" aria-label="Rainy">🌧️</span>
+            <p class="forecast-label">Rain</p>
+            <p class="forecast-temps">
+              <span class="temp-max">17°</span>
+              <span class="temp-min">10°</span>
+            </p>
+          </article>
+
+          <article class="forecast-card">
+            <h3 class="forecast-day">Tue</h3>
+            <span class="forecast-icon" role="img" aria-label="Cloudy">☁️</span>
+            <p class="forecast-label">Cloudy</p>
+            <p class="forecast-temps">
+              <span class="temp-max">15°</span>
+              <span class="temp-min">9°</span>
+            </p>
+          </article>
+
+          <article class="forecast-card">
+            <h3 class="forecast-day">Wed</h3>
+            <span class="forecast-icon" role="img" aria-label="Windy">🌬️</span>
+            <p class="forecast-label">Breezy</p>
+            <p class="forecast-temps">
+              <span class="temp-max">19°</span>
+              <span class="temp-min">11°</span>
+            </p>
+          </article>
+
+          <article class="forecast-card">
+            <h3 class="forecast-day">Thu</h3>
+            <span class="forecast-icon" role="img" aria-label="Clear and sunny">🌤️</span>
+            <p class="forecast-label">Mostly Clear</p>
+            <p class="forecast-temps">
+              <span class="temp-max">23°</span>
+              <span class="temp-min">13°</span>
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
