@@ -1,8 +1,4 @@
-/* =========================================
-   Design Tokens (CSS Variables)
-   ========================================= */
 :root {
-  /* Calm dark slate-charcoal palette with warm amber accent */
   --bg-outer: #0b0d10;
   --bg-shell: #12151a;
   --bg-surface: rgba(255, 255, 255, 0.035);
@@ -41,10 +37,6 @@
   --shadow-shell: 0 28px 70px rgba(0, 0, 0, 0.55);
 }
 
-/* =========================================
-   Base Reset
-   ========================================= */
-*,
 *::before,
 *::after {
   box-sizing: border-box;
@@ -68,9 +60,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* =========================================
-   App Shell Container
-   ========================================= */
 .app-shell {
   width: 100%;
   max-width: 1040px;
@@ -86,9 +75,6 @@ body {
   gap: var(--space-lg);
 }
 
-/* =========================================
-   Header & Search Form
-   ========================================= */
 .app-header {
   display: flex;
   align-items: center;
@@ -184,18 +170,12 @@ body {
   outline-offset: 2px;
 }
 
-/* =========================================
-   Main Content Layout
-   ========================================= */
 .weather-main {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
 }
 
-/* =========================================
-   Current Weather Card
-   ========================================= */
 .current-card {
   display: flex;
   align-items: center;
@@ -328,9 +308,6 @@ body {
   margin-top: calc(var(--space-md) * -0.6);
 }
 
-/* =========================================
-   7-Day Forecast Row
-   ========================================= */
 .forecast-section {
   display: flex;
   flex-direction: column;
@@ -398,7 +375,6 @@ body {
   transform: translateY(-2px);
 }
 
-/* Subtle amber indicator bar inspired by modern dark weather dashboards */
 .forecast-card--today {
   border-color: rgba(245, 166, 35, 0.38);
   box-shadow: inset 0 3px 0 var(--accent);
@@ -439,9 +415,6 @@ body {
   color: var(--text-muted);
 }
 
-/* =========================================
-   Responsive Adjustments
-   ========================================= */
 @media (max-width: 920px) {
   .section-hint {
     display: inline;
