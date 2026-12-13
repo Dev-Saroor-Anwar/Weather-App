@@ -19,3 +19,13 @@ searchForm.addEventListener("submit", (event) => {
   // Placeholder feedback until the live weather API is connected.
   statusMessage.textContent = `Search ready for "${city}" — connect a weather API in script.js to load live data.`;
 });
+
+// Hourly forecast arrows
+const hourlyRow = document.getElementById("hourly-row");
+
+document.querySelectorAll("[data-scroll]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const direction = Number(button.dataset.scroll);
+    hourlyRow.scrollBy({ left: direction * hourlyRow.clientWidth * 0.6 });
+  });
+});

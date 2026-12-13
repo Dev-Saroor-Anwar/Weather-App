@@ -11,154 +11,173 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header & Search Bar -->
+    <!-- Header -->
     <header class="app-header">
-      <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <h1 class="brand-title">Skylight</h1>
+      <div class="header-location">
+        <h1 class="header-city" id="current-city-heading">Seattle, WA</h1>
+        <p class="header-time">
+          <span class="header-clock" id="current-time">10:15 AM</span>
+          <span class="header-date" id="current-date">Friday, Jan 4</span>
+        </p>
       </div>
 
       <form class="search-form" id="search-form" role="search">
-        <label class="search-label" for="city-input">Search city</label>
-        <div class="search-controls">
-          <input
-            type="text"
-            id="city-input"
-            class="search-input"
-            name="city"
-            placeholder="e.g. Tokyo, London, Seattle"
-            aria-label="Search for a city"
-            autocomplete="off"
-          >
-          <button type="submit" class="search-button">Search</button>
-        </div>
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input
+          type="text"
+          id="city-input"
+          class="search-input"
+          name="city"
+          placeholder="Search city"
+          aria-label="Search for a city"
+          autocomplete="off"
+        >
       </form>
+
+      <div class="header-actions">
+        <span class="avatar" aria-hidden="true">SA</span>
+        <button class="icon-button" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </button>
+        <button class="icon-button" type="button" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
     </header>
 
-    <main class="weather-main">
-      <!-- Current Weather Card -->
+    <!-- Sidebar -->
+    <nav class="side-nav" aria-label="Main">
+      <a href="#" class="nav-link is-active" aria-label="Home" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+      </a>
+      <a href="#" class="nav-link" aria-label="Map">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4-6 2.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>
+      </a>
+      <a href="#" class="nav-link" aria-label="Alerts">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      </a>
+      <a href="#" class="nav-link" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+      </a>
+    </nav>
+
+    <!-- Left column -->
+    <main class="col-main">
       <section class="current-card" aria-labelledby="current-city-heading">
-        <div class="current-info">
-          <div class="location-row">
-            <span class="location-pin" aria-hidden="true">📍</span>
-            <h2 id="current-city-heading" class="current-city">Seattle, USA</h2>
-            <span class="current-date" id="current-date">Friday, January 4</span>
+        <div class="current-top">
+          <div>
+            <p class="current-temp" id="current-temp">16°<span class="temp-unit">C</span></p>
+            <p class="current-condition" id="current-condition">Passing Storm</p>
           </div>
-
-          <div class="temp-block">
-            <p class="current-temp" id="current-temp">
-              16<span class="temp-unit">°C</span>
-            </p>
-            <p class="current-condition" id="current-condition">Passing Storm with Rain</p>
-          </div>
-
-          <dl class="current-metrics">
-            <div class="metric-item">
-              <dt class="metric-label">
-                <span aria-hidden="true">💨</span> Wind
-              </dt>
-              <dd class="metric-value" id="current-wind">14 km/h</dd>
-            </div>
-            <div class="metric-item">
-              <dt class="metric-label">
-                <span aria-hidden="true">💧</span> Humidity
-              </dt>
-              <dd class="metric-value" id="current-humidity">72%</dd>
-            </div>
-          </dl>
+          <span class="current-icon" id="current-icon" aria-hidden="true">⛈️</span>
         </div>
 
-        <div class="current-visual" aria-hidden="true">
-          <div class="visual-glow"></div>
-          <span class="current-icon" id="current-icon">⛈️</span>
-        </div>
+        <dl class="current-metrics">
+          <div class="metric-item">
+            <dt class="metric-label">Feels like</dt>
+            <dd class="metric-value" id="current-feels">14°</dd>
+          </div>
+          <div class="metric-item">
+            <dt class="metric-label">Humidity</dt>
+            <dd class="metric-value" id="current-humidity">72%</dd>
+          </div>
+          <div class="metric-item">
+            <dt class="metric-label">Wind</dt>
+            <dd class="metric-value" id="current-wind">14 km/h NW</dd>
+          </div>
+        </dl>
       </section>
 
-      <!-- Feedback line for future JS search messages -->
       <p class="status-message" id="status-message" role="status" aria-live="polite">
         Showing sample forecast data.
       </p>
 
-      <!-- 7-Day Forecast Row -->
-      <section class="forecast-section" aria-labelledby="forecast-heading">
-        <div class="section-header">
-          <h2 id="forecast-heading" class="section-title">7-Day Forecast</h2>
-          <span class="section-hint">Scroll to see more on small screens</span>
-        </div>
-
-        <div class="forecast-row" id="forecast-row">
-          <article class="forecast-card forecast-card--today">
-            <h3 class="forecast-day">Fri</h3>
-            <span class="forecast-icon" role="img" aria-label="Thunderstorm">⛈️</span>
-            <p class="forecast-label">Storm</p>
-            <p class="forecast-temps">
-              <span class="temp-max">18°</span>
-              <span class="temp-min">11°</span>
-            </p>
-          </article>
-
-          <article class="forecast-card">
-            <h3 class="forecast-day">Sat</h3>
-            <span class="forecast-icon" role="img" aria-label="Sunny">☀️</span>
-            <p class="forecast-label">Sunny</p>
-            <p class="forecast-temps">
-              <span class="temp-max">24°</span>
-              <span class="temp-min">14°</span>
-            </p>
-          </article>
-
-          <article class="forecast-card">
-            <h3 class="forecast-day">Sun</h3>
-            <span class="forecast-icon" role="img" aria-label="Partly cloudy">⛅</span>
-            <p class="forecast-label">Partly Cloudy</p>
-            <p class="forecast-temps">
-              <span class="temp-max">22°</span>
-              <span class="temp-min">13°</span>
-            </p>
-          </article>
-
-          <article class="forecast-card">
-            <h3 class="forecast-day">Mon</h3>
-            <span class="forecast-icon" role="img" aria-label="Rainy">🌧️</span>
-            <p class="forecast-label">Rain</p>
-            <p class="forecast-temps">
-              <span class="temp-max">17°</span>
-              <span class="temp-min">10°</span>
-            </p>
-          </article>
-
-          <article class="forecast-card">
-            <h3 class="forecast-day">Tue</h3>
-            <span class="forecast-icon" role="img" aria-label="Cloudy">☁️</span>
-            <p class="forecast-label">Cloudy</p>
-            <p class="forecast-temps">
-              <span class="temp-max">15°</span>
-              <span class="temp-min">9°</span>
-            </p>
-          </article>
-
-          <article class="forecast-card">
-            <h3 class="forecast-day">Wed</h3>
-            <span class="forecast-icon" role="img" aria-label="Windy">🌬️</span>
-            <p class="forecast-label">Breezy</p>
-            <p class="forecast-temps">
-              <span class="temp-max">19°</span>
-              <span class="temp-min">11°</span>
-            </p>
-          </article>
-
-          <article class="forecast-card">
-            <h3 class="forecast-day">Thu</h3>
-            <span class="forecast-icon" role="img" aria-label="Clear and sunny">🌤️</span>
-            <p class="forecast-label">Mostly Clear</p>
-            <p class="forecast-temps">
-              <span class="temp-max">23°</span>
-              <span class="temp-min">13°</span>
-            </p>
-          </article>
+      <section class="hourly-section" aria-labelledby="hourly-heading">
+        <h2 id="hourly-heading" class="section-title">Hourly Forecast</h2>
+        <div class="hourly-wrap">
+          <button class="scroll-button scroll-button--prev" type="button" aria-label="Scroll hourly forecast left" data-scroll="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="hourly-row" id="hourly-row">
+            <article class="hour-card is-now"><h3 class="hour-time">Now</h3><span class="hour-icon" aria-hidden="true">⛈️</span><p class="hour-temp">16°</p></article>
+            <article class="hour-card"><h3 class="hour-time">11 AM</h3><span class="hour-icon" aria-hidden="true">🌧️</span><p class="hour-temp">16°</p></article>
+            <article class="hour-card"><h3 class="hour-time">12 PM</h3><span class="hour-icon" aria-hidden="true">🌦️</span><p class="hour-temp">17°</p></article>
+            <article class="hour-card"><h3 class="hour-time">1 PM</h3><span class="hour-icon" aria-hidden="true">⛅</span><p class="hour-temp">18°</p></article>
+            <article class="hour-card"><h3 class="hour-time">2 PM</h3><span class="hour-icon" aria-hidden="true">⛅</span><p class="hour-temp">18°</p></article>
+            <article class="hour-card"><h3 class="hour-time">3 PM</h3><span class="hour-icon" aria-hidden="true">🌤️</span><p class="hour-temp">17°</p></article>
+            <article class="hour-card"><h3 class="hour-time">4 PM</h3><span class="hour-icon" aria-hidden="true">🌤️</span><p class="hour-temp">16°</p></article>
+            <article class="hour-card"><h3 class="hour-time">5 PM</h3><span class="hour-icon" aria-hidden="true">☁️</span><p class="hour-temp">14°</p></article>
+            <article class="hour-card"><h3 class="hour-time">6 PM</h3><span class="hour-icon" aria-hidden="true">☁️</span><p class="hour-temp">13°</p></article>
+          </div>
+          <button class="scroll-button scroll-button--next" type="button" aria-label="Scroll hourly forecast right" data-scroll="1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
         </div>
       </section>
     </main>
+
+    <!-- Right column -->
+    <aside class="col-side">
+      <section class="widget widget--map" aria-labelledby="map-heading">
+        <h2 id="map-heading" class="section-title">Precipitation Map</h2>
+        <div class="map-card">
+          <div class="map-land"></div>
+          <div class="map-radar"></div>
+          <span class="map-pin" style="left: 46%; top: 44%">Seattle</span>
+          <span class="map-pin map-pin--muted" style="left: 60%; top: 72%">Tacoma</span>
+          <div class="map-legend">
+            <span>Light</span>
+            <span class="map-legend-bar"></span>
+            <span>Heavy</span>
+          </div>
+          <div class="map-zoom" aria-hidden="true"><span>+</span><span>−</span></div>
+        </div>
+      </section>
+
+      <div class="widget-pair">
+        <section class="widget" aria-labelledby="uv-heading">
+          <h2 id="uv-heading" class="section-title">UV Index</h2>
+          <div class="gauge-card">
+            <svg class="gauge" viewBox="0 0 100 56" aria-hidden="true">
+              <path class="gauge-track" d="M10 50a40 40 0 0 1 80 0"/>
+              <path class="gauge-fill gauge-fill--uv" d="M10 50a40 40 0 0 1 80 0" pathLength="100" style="stroke-dasharray: 27 100"/>
+            </svg>
+            <div class="gauge-value">
+              <strong>3</strong>
+              <span>Moderate</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="widget" aria-labelledby="sun-heading">
+          <h2 id="sun-heading" class="section-title">Sunrise &amp; Sunset</h2>
+          <div class="gauge-card">
+            <svg class="gauge" viewBox="0 0 100 56" aria-hidden="true">
+              <path class="gauge-track gauge-track--dashed" d="M10 50a40 40 0 0 1 80 0"/>
+              <path class="gauge-fill gauge-fill--sun" d="M10 50a40 40 0 0 1 80 0" pathLength="100" style="stroke-dasharray: 32 100"/>
+              <circle class="sun-dot" cx="28.6" cy="16.2" r="4.5"/>
+            </svg>
+            <div class="sun-times">
+              <span><small>Rise</small>7:57</span>
+              <span><small>Set</small>16:29</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="widget" aria-labelledby="forecast-heading">
+        <h2 id="forecast-heading" class="section-title">7-Day Forecast</h2>
+        <ul class="daily-list" id="forecast-row">
+          <li class="daily-row is-today"><span class="daily-day">Today</span><span class="daily-icon" role="img" aria-label="Thunderstorm">⛈️</span><span class="daily-min">11°</span><span class="daily-bar"><i style="left: 13%; right: 40%"></i></span><span class="daily-max">18°</span></li>
+          <li class="daily-row"><span class="daily-day">Sat</span><span class="daily-icon" role="img" aria-label="Sunny">☀️</span><span class="daily-min">14°</span><span class="daily-bar"><i style="left: 33%; right: 0%"></i></span><span class="daily-max">24°</span></li>
+          <li class="daily-row"><span class="daily-day">Sun</span><span class="daily-icon" role="img" aria-label="Partly cloudy">⛅</span><span class="daily-min">13°</span><span class="daily-bar"><i style="left: 27%; right: 13%"></i></span><span class="daily-max">22°</span></li>
+          <li class="daily-row"><span class="daily-day">Mon</span><span class="daily-icon" role="img" aria-label="Rain">🌧️</span><span class="daily-min">10°</span><span class="daily-bar"><i style="left: 7%; right: 47%"></i></span><span class="daily-max">17°</span></li>
+          <li class="daily-row"><span class="daily-day">Tue</span><span class="daily-icon" role="img" aria-label="Cloudy">☁️</span><span class="daily-min">9°</span><span class="daily-bar"><i style="left: 0%; right: 60%"></i></span><span class="daily-max">15°</span></li>
+          <li class="daily-row"><span class="daily-day">Wed</span><span class="daily-icon" role="img" aria-label="Windy">🌬️</span><span class="daily-min">11°</span><span class="daily-bar"><i style="left: 13%; right: 33%"></i></span><span class="daily-max">19°</span></li>
+          <li class="daily-row"><span class="daily-day">Thu</span><span class="daily-icon" role="img" aria-label="Mostly clear">🌤️</span><span class="daily-min">13°</span><span class="daily-bar"><i style="left: 27%; right: 7%"></i></span><span class="daily-max">23°</span></li>
+        </ul>
+      </section>
+    </aside>
   </div>
 
   <script src="script.js"></script>
