@@ -58,6 +58,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Page background follows the current condition (set in script.js) */
+body[data-theme="sunny"] { background-color: #f1e4cc; }
+body[data-theme="cloudy"] { background-color: #e3e6eb; }
+body[data-theme="rainy"] { background-color: #cfd9e6; }
+body { transition: background-color 0.4s ease; }
+
 ul { list-style: none; }
 
 svg {
@@ -131,7 +137,7 @@ svg {
 
 .search-input {
   width: 100%;
-  padding: 0.6rem 1rem 0.6rem 2.4rem;
+  padding: 0.6rem 3rem 0.6rem 2.4rem;
   font: inherit;
   font-size: 0.875rem;
   color: var(--text-primary);
@@ -149,11 +155,115 @@ svg {
   background-color: rgba(255, 255, 255, 0.09);
 }
 
+/* Search button inside the bar */
+.search-submit {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: #1a1206;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-pill);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.search-submit:hover { filter: brightness(1.08); }
+
+.search-submit:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.search-submit-icon { width: 16px; height: 16px; stroke-width: 2.4; }
+
+.search-spinner {
+  display: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(26, 18, 6, 0.3);
+  border-top-color: #1a1206;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* While "searching" */
+.search-form.is-loading .search-submit-icon { display: none; }
+.search-form.is-loading .search-spinner { display: block; }
+.search-form.is-loading .search-input { opacity: 0.7; }
+.search-form.is-loading .search-submit { cursor: progress; }
+
+/* Empty search */
+.search-form.is-error .search-input {
+  border-color: #ff8a7a;
+  animation: shake 0.35s ease;
+}
+
+/* Card flashes when a new city loads */
+.current-card.is-updated {
+  animation: card-flash 0.9s ease;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes card-flash {
+  0% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 0 0 0 rgba(245, 176, 65, 0.7), 0 20px 40px rgba(0, 0, 0, 0.35); }
+  100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 0 0 14px rgba(245, 176, 65, 0), 0 20px 40px rgba(0, 0, 0, 0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-spinner,
+  .search-form.is-error .search-input,
+  .current-card.is-updated { animation: none; }
+}
+
 .header-actions {
   justify-self: end;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+}
+
+.unit-toggle {
+  display: flex;
+  padding: 3px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.unit-option {
+  padding: 0.4rem 0.7rem;
+  color: var(--text-muted);
+  border-radius: var(--radius-pill);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.unit-option.is-active {
+  color: #1a1206;
+  background: var(--accent);
+}
+
+.unit-toggle:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
 }
 
 .avatar {
@@ -248,6 +358,13 @@ svg {
   gap: var(--space-md);
 }
 
+.current-location {
+  margin-bottom: var(--space-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
 .current-temp {
   font-size: clamp(3.5rem, 7vw, 4.75rem);
   font-weight: 500;
@@ -298,6 +415,10 @@ svg {
   font-size: 0.8rem;
   color: var(--text-muted);
   margin-top: calc(var(--space-lg) * -0.5);
+}
+
+.status-message.is-error {
+  color: #ff8a7a;
 }
 
 /* ---------- Section titles ---------- */
@@ -674,6 +795,8 @@ svg {
     grid-column: 1 / -1;
     grid-row: 2;
   }
+
+  .avatar { display: none; }
 
   .side-nav {
     flex-direction: row;

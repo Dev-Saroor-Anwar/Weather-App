@@ -32,9 +32,17 @@
           aria-label="Search for a city"
           autocomplete="off"
         >
+        <button type="submit" class="search-submit" id="search-submit" aria-label="Search">
+          <svg class="search-submit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span class="search-spinner" aria-hidden="true"></span>
+        </button>
       </form>
 
       <div class="header-actions">
+        <button class="unit-toggle" id="unit-toggle" type="button" aria-label="Switch temperature unit">
+          <span class="unit-option is-active" data-unit="C">°C</span>
+          <span class="unit-option" data-unit="F">°F</span>
+        </button>
         <span class="avatar" aria-hidden="true">SA</span>
         <button class="icon-button" type="button" aria-label="Notifications">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
@@ -66,24 +74,25 @@
       <section class="current-card" aria-labelledby="current-city-heading">
         <div class="current-top">
           <div>
-            <p class="current-temp" id="current-temp">16°<span class="temp-unit">C</span></p>
-            <p class="current-condition" id="current-condition">Passing Storm</p>
+            <p class="current-location" id="current-location">--</p>
+            <p class="current-temp" id="current-temp">--</p>
+            <p class="current-condition" id="current-condition">Loading…</p>
           </div>
-          <span class="current-icon" id="current-icon" aria-hidden="true">⛈️</span>
+          <span class="current-icon" id="current-icon" aria-hidden="true"></span>
         </div>
 
         <dl class="current-metrics">
           <div class="metric-item">
             <dt class="metric-label">Feels like</dt>
-            <dd class="metric-value" id="current-feels">14°</dd>
+            <dd class="metric-value" id="current-feels">--</dd>
           </div>
           <div class="metric-item">
             <dt class="metric-label">Humidity</dt>
-            <dd class="metric-value" id="current-humidity">72%</dd>
+            <dd class="metric-value" id="current-humidity">--</dd>
           </div>
           <div class="metric-item">
             <dt class="metric-label">Wind</dt>
-            <dd class="metric-value" id="current-wind">14 km/h NW</dd>
+            <dd class="metric-value" id="current-wind">--</dd>
           </div>
         </dl>
       </section>
@@ -98,16 +107,7 @@
           <button class="scroll-button scroll-button--prev" type="button" aria-label="Scroll hourly forecast left" data-scroll="-1">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
           </button>
-          <div class="hourly-row" id="hourly-row">
-            <article class="hour-card is-now"><h3 class="hour-time">Now</h3><span class="hour-icon" aria-hidden="true">⛈️</span><p class="hour-temp">16°</p></article>
-            <article class="hour-card"><h3 class="hour-time">11 AM</h3><span class="hour-icon" aria-hidden="true">🌧️</span><p class="hour-temp">16°</p></article>
-            <article class="hour-card"><h3 class="hour-time">12 PM</h3><span class="hour-icon" aria-hidden="true">🌦️</span><p class="hour-temp">17°</p></article>
-            <article class="hour-card"><h3 class="hour-time">1 PM</h3><span class="hour-icon" aria-hidden="true">⛅</span><p class="hour-temp">18°</p></article>
-            <article class="hour-card"><h3 class="hour-time">2 PM</h3><span class="hour-icon" aria-hidden="true">⛅</span><p class="hour-temp">18°</p></article>
-            <article class="hour-card"><h3 class="hour-time">3 PM</h3><span class="hour-icon" aria-hidden="true">🌤️</span><p class="hour-temp">17°</p></article>
-            <article class="hour-card"><h3 class="hour-time">4 PM</h3><span class="hour-icon" aria-hidden="true">🌤️</span><p class="hour-temp">16°</p></article>
-            <article class="hour-card"><h3 class="hour-time">5 PM</h3><span class="hour-icon" aria-hidden="true">☁️</span><p class="hour-temp">14°</p></article>
-            <article class="hour-card"><h3 class="hour-time">6 PM</h3><span class="hour-icon" aria-hidden="true">☁️</span><p class="hour-temp">13°</p></article>
+          <div class="hourly-row" id="hourly-row"><!-- Filled by renderHourly() in script.js -->
           </div>
           <button class="scroll-button scroll-button--next" type="button" aria-label="Scroll hourly forecast right" data-scroll="1">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
@@ -167,14 +167,8 @@
 
       <section class="widget" aria-labelledby="forecast-heading">
         <h2 id="forecast-heading" class="section-title">7-Day Forecast</h2>
-        <ul class="daily-list" id="forecast-row">
-          <li class="daily-row is-today"><span class="daily-day">Today</span><span class="daily-icon" role="img" aria-label="Thunderstorm">⛈️</span><span class="daily-min">11°</span><span class="daily-bar"><i style="left: 13%; right: 40%"></i></span><span class="daily-max">18°</span></li>
-          <li class="daily-row"><span class="daily-day">Sat</span><span class="daily-icon" role="img" aria-label="Sunny">☀️</span><span class="daily-min">14°</span><span class="daily-bar"><i style="left: 33%; right: 0%"></i></span><span class="daily-max">24°</span></li>
-          <li class="daily-row"><span class="daily-day">Sun</span><span class="daily-icon" role="img" aria-label="Partly cloudy">⛅</span><span class="daily-min">13°</span><span class="daily-bar"><i style="left: 27%; right: 13%"></i></span><span class="daily-max">22°</span></li>
-          <li class="daily-row"><span class="daily-day">Mon</span><span class="daily-icon" role="img" aria-label="Rain">🌧️</span><span class="daily-min">10°</span><span class="daily-bar"><i style="left: 7%; right: 47%"></i></span><span class="daily-max">17°</span></li>
-          <li class="daily-row"><span class="daily-day">Tue</span><span class="daily-icon" role="img" aria-label="Cloudy">☁️</span><span class="daily-min">9°</span><span class="daily-bar"><i style="left: 0%; right: 60%"></i></span><span class="daily-max">15°</span></li>
-          <li class="daily-row"><span class="daily-day">Wed</span><span class="daily-icon" role="img" aria-label="Windy">🌬️</span><span class="daily-min">11°</span><span class="daily-bar"><i style="left: 13%; right: 33%"></i></span><span class="daily-max">19°</span></li>
-          <li class="daily-row"><span class="daily-day">Thu</span><span class="daily-icon" role="img" aria-label="Mostly clear">🌤️</span><span class="daily-min">13°</span><span class="daily-bar"><i style="left: 27%; right: 7%"></i></span><span class="daily-max">23°</span></li>
+        <ul class="daily-list" id="forecast-list">
+          <!-- Filled by renderForecast() in script.js -->
         </ul>
       </section>
     </aside>
