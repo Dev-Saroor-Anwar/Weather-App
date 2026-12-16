@@ -294,6 +294,11 @@ svg {
 
 .icon-button svg { width: 17px; height: 17px; }
 
+.icon-button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
 .icon-button:hover {
   color: var(--text-primary);
   background: var(--bg-surface-hover);
@@ -427,6 +432,17 @@ svg {
   font-weight: 500;
   color: var(--text-secondary);
   margin-bottom: var(--space-sm);
+}
+
+.section-tag {
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  vertical-align: middle;
 }
 
 /* ---------- Hourly ---------- */

@@ -14,10 +14,10 @@
     <!-- Header -->
     <header class="app-header">
       <div class="header-location">
-        <h1 class="header-city" id="current-city-heading">Seattle, WA</h1>
+        <h1 class="header-city" id="current-city-heading">Weather</h1>
         <p class="header-time">
-          <span class="header-clock" id="current-time">10:15 AM</span>
-          <span class="header-date" id="current-date">Friday, Jan 4</span>
+          <span class="header-clock" id="current-time">--:--</span>
+          <span class="header-date" id="current-date"></span>
         </p>
       </div>
 
@@ -39,6 +39,9 @@
       </form>
 
       <div class="header-actions">
+        <button class="icon-button" id="locate-button" type="button" aria-label="Use my location" title="Use my location">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        </button>
         <button class="unit-toggle" id="unit-toggle" type="button" aria-label="Switch temperature unit">
           <span class="unit-option is-active" data-unit="C">°C</span>
           <span class="unit-option" data-unit="F">°F</span>
@@ -98,7 +101,7 @@
       </section>
 
       <p class="status-message" id="status-message" role="status" aria-live="polite">
-        Showing sample forecast data.
+        Loading live weather…
       </p>
 
       <section class="hourly-section" aria-labelledby="hourly-heading">
@@ -119,12 +122,11 @@
     <!-- Right column -->
     <aside class="col-side">
       <section class="widget widget--map" aria-labelledby="map-heading">
-        <h2 id="map-heading" class="section-title">Precipitation Map</h2>
+        <h2 id="map-heading" class="section-title">Precipitation Map <span class="section-tag">Preview</span></h2>
         <div class="map-card">
           <div class="map-land"></div>
           <div class="map-radar"></div>
-          <span class="map-pin" style="left: 46%; top: 44%">Seattle</span>
-          <span class="map-pin map-pin--muted" style="left: 60%; top: 72%">Tacoma</span>
+          <span class="map-pin" id="map-city" style="left: 46%; top: 44%"></span>
           <div class="map-legend">
             <span>Light</span>
             <span class="map-legend-bar"></span>
@@ -140,11 +142,11 @@
           <div class="gauge-card">
             <svg class="gauge" viewBox="0 0 100 56" aria-hidden="true">
               <path class="gauge-track" d="M10 50a40 40 0 0 1 80 0"/>
-              <path class="gauge-fill gauge-fill--uv" d="M10 50a40 40 0 0 1 80 0" pathLength="100" style="stroke-dasharray: 27 100"/>
+              <path class="gauge-fill gauge-fill--uv" id="uv-fill" d="M10 50a40 40 0 0 1 80 0" pathLength="100" style="stroke-dasharray: 0 100; opacity: 0"/>
             </svg>
             <div class="gauge-value">
-              <strong>3</strong>
-              <span>Moderate</span>
+              <strong id="uv-value">–</strong>
+              <span id="uv-label">&nbsp;</span>
             </div>
           </div>
         </section>
@@ -154,12 +156,12 @@
           <div class="gauge-card">
             <svg class="gauge" viewBox="0 0 100 56" aria-hidden="true">
               <path class="gauge-track gauge-track--dashed" d="M10 50a40 40 0 0 1 80 0"/>
-              <path class="gauge-fill gauge-fill--sun" d="M10 50a40 40 0 0 1 80 0" pathLength="100" style="stroke-dasharray: 32 100"/>
-              <circle class="sun-dot" cx="28.6" cy="16.2" r="4.5"/>
+              <path class="gauge-fill gauge-fill--sun" id="sun-fill" d="M10 50a40 40 0 0 1 80 0" pathLength="100" style="stroke-dasharray: 0 100; opacity: 0"/>
+              <circle class="sun-dot" id="sun-dot" cx="10" cy="50" r="4.5" style="opacity: 0"/>
             </svg>
             <div class="sun-times">
-              <span><small>Rise</small>7:57</span>
-              <span><small>Set</small>16:29</span>
+              <span><small>Rise</small><span id="sunrise-time">--:--</span></span>
+              <span><small>Set</small><span id="sunset-time">--:--</span></span>
             </div>
           </div>
         </section>
