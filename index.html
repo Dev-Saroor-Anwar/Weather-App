@@ -7,17 +7,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Leaflet: free map library (https://leafletjs.com) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
+  <a class="skip-link" href="#weather-now">Skip to weather</a>
+  <div class="app-shell" id="top">
     <!-- Header -->
     <header class="app-header">
       <div class="header-location">
-        <h1 class="header-city" id="current-city-heading">Seattle, WA</h1>
+        <h1 class="header-city" id="current-city-heading">Weather</h1>
         <p class="header-time">
-          <span class="header-clock" id="current-time">10:15 AM</span>
-          <span class="header-date" id="current-date">Friday, Jan 4</span>
+          <span class="header-clock" id="current-time">--:--</span>
+          <span class="header-date" id="current-date"></span>
         </p>
       </div>
 
@@ -31,65 +35,134 @@
           placeholder="Search city"
           aria-label="Search for a city"
           autocomplete="off"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="suggestion-list"
         >
+        <ul class="suggestion-list" id="suggestion-list" role="listbox" aria-label="Matching cities" hidden>
+          <!-- Filled by renderSuggestions() in script.js -->
+        </ul>
+        <button type="submit" class="search-submit" id="search-submit" aria-label="Search">
+          <svg class="search-submit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span class="search-spinner" aria-hidden="true"></span>
+        </button>
       </form>
 
       <div class="header-actions">
-        <span class="avatar" aria-hidden="true">SA</span>
-        <button class="icon-button" type="button" aria-label="Notifications">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <button class="icon-button" id="locate-button" type="button" aria-label="Use my location" title="Use my location">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
         </button>
-        <button class="icon-button" type="button" aria-label="Settings">
+        <button class="unit-toggle" id="unit-toggle" type="button" aria-label="Switch temperature unit">
+          <span class="unit-option is-active" data-unit="C">°C</span>
+          <span class="unit-option" data-unit="F">°F</span>
+        </button>
+        <span class="avatar" aria-hidden="true">SA</span>
+        <button class="icon-button" id="alerts-button" type="button" aria-label="Weather alerts" aria-expanded="false" aria-controls="alerts-panel" data-panel="alerts-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="alert-dot" id="alert-dot" hidden></span>
+        </button>
+        <button class="icon-button" id="settings-button" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settings-panel" data-panel="settings-panel">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </header>
 
+    <!-- Alerts panel (opened by the bell buttons) -->
+    <section class="panel" id="alerts-panel" role="region" aria-labelledby="alerts-title" tabindex="-1" hidden>
+      <div class="panel-head">
+        <h2 class="panel-title" id="alerts-title">Weather alerts</h2>
+        <button class="panel-close" type="button" aria-label="Close alerts" data-close-panel>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <ul class="alert-list" id="alert-list">
+        <!-- Filled by renderAlerts() in script.js -->
+      </ul>
+    </section>
+
+    <!-- Settings panel (opened by the gear buttons) -->
+    <section class="panel" id="settings-panel" role="region" aria-labelledby="settings-title" tabindex="-1" hidden>
+      <div class="panel-head">
+        <h2 class="panel-title" id="settings-title">Settings</h2>
+        <button class="panel-close" type="button" aria-label="Close settings" data-close-panel>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label" id="unit-setting-label">Temperature unit</span>
+        <div class="segmented" role="group" aria-labelledby="unit-setting-label">
+          <button type="button" class="segment" data-set-unit="C" aria-pressed="true">°C</button>
+          <button type="button" class="segment" data-set-unit="F" aria-pressed="false">°F</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Saved cities <span class="setting-hint" id="saved-count">0 saved</span></span>
+        <button type="button" class="text-button" id="clear-saved-button" disabled>Clear all</button>
+      </div>
+    </section>
+
     <!-- Sidebar -->
     <nav class="side-nav" aria-label="Main">
-      <a href="#" class="nav-link is-active" aria-label="Home" aria-current="page">
+      <a href="#top" class="nav-link is-active" aria-label="Home" title="Home" aria-current="true" data-nav>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
       </a>
-      <a href="#" class="nav-link" aria-label="Map">
+      <button type="button" class="nav-link" aria-label="Open full-screen map" title="Map" data-open-map>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4-6 2.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>
-      </a>
-      <a href="#" class="nav-link" aria-label="Alerts">
+      </button>
+      <button type="button" class="nav-link" aria-label="Weather alerts" title="Weather alerts" aria-expanded="false" aria-controls="alerts-panel" data-panel="alerts-panel">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-      </a>
-      <a href="#" class="nav-link" aria-label="Settings">
+        <span class="alert-dot" hidden></span>
+      </button>
+      <button type="button" class="nav-link" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings-panel" data-panel="settings-panel">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
-      </a>
+      </button>
     </nav>
 
     <!-- Left column -->
     <main class="col-main">
-      <section class="current-card" aria-labelledby="current-city-heading">
+      <section class="saved-section" aria-labelledby="saved-heading">
+        <h2 id="saved-heading" class="section-title">Saved cities</h2>
+        <ul class="chip-list" id="chip-list">
+          <!-- Filled by renderSavedCities() in script.js -->
+        </ul>
+        <p class="chip-empty" id="chip-empty">Tap the ☆ next to a city name to save it here.</p>
+      </section>
+
+      <section class="current-card" id="weather-now" tabindex="-1" aria-labelledby="current-city-heading">
         <div class="current-top">
           <div>
-            <p class="current-temp" id="current-temp">16°<span class="temp-unit">C</span></p>
-            <p class="current-condition" id="current-condition">Passing Storm</p>
+            <div class="location-row">
+              <p class="current-location" id="current-location">--</p>
+              <button class="save-button" id="save-button" type="button" aria-pressed="false" aria-label="Save city" title="Save city" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>
+              </button>
+            </div>
+            <p class="current-temp" id="current-temp">--</p>
+            <p class="current-condition" id="current-condition">Loading…</p>
+            <p class="current-range" id="current-range"></p>
           </div>
-          <span class="current-icon" id="current-icon" aria-hidden="true">⛈️</span>
+          <span class="current-icon" id="current-icon" aria-hidden="true"></span>
         </div>
 
         <dl class="current-metrics">
           <div class="metric-item">
             <dt class="metric-label">Feels like</dt>
-            <dd class="metric-value" id="current-feels">14°</dd>
+            <dd class="metric-value" id="current-feels">--</dd>
           </div>
           <div class="metric-item">
             <dt class="metric-label">Humidity</dt>
-            <dd class="metric-value" id="current-humidity">72%</dd>
+            <dd class="metric-value" id="current-humidity">--</dd>
           </div>
           <div class="metric-item">
             <dt class="metric-label">Wind</dt>
-            <dd class="metric-value" id="current-wind">14 km/h NW</dd>
+            <dd class="metric-value" id="current-wind">--</dd>
           </div>
         </dl>
       </section>
 
       <p class="status-message" id="status-message" role="status" aria-live="polite">
-        Showing sample forecast data.
+        Loading live weather…
       </p>
 
       <section class="hourly-section" aria-labelledby="hourly-heading">
@@ -98,16 +171,7 @@
           <button class="scroll-button scroll-button--prev" type="button" aria-label="Scroll hourly forecast left" data-scroll="-1">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
           </button>
-          <div class="hourly-row" id="hourly-row">
-            <article class="hour-card is-now"><h3 class="hour-time">Now</h3><span class="hour-icon" aria-hidden="true">⛈️</span><p class="hour-temp">16°</p></article>
-            <article class="hour-card"><h3 class="hour-time">11 AM</h3><span class="hour-icon" aria-hidden="true">🌧️</span><p class="hour-temp">16°</p></article>
-            <article class="hour-card"><h3 class="hour-time">12 PM</h3><span class="hour-icon" aria-hidden="true">🌦️</span><p class="hour-temp">17°</p></article>
-            <article class="hour-card"><h3 class="hour-time">1 PM</h3><span class="hour-icon" aria-hidden="true">⛅</span><p class="hour-temp">18°</p></article>
-            <article class="hour-card"><h3 class="hour-time">2 PM</h3><span class="hour-icon" aria-hidden="true">⛅</span><p class="hour-temp">18°</p></article>
-            <article class="hour-card"><h3 class="hour-time">3 PM</h3><span class="hour-icon" aria-hidden="true">🌤️</span><p class="hour-temp">17°</p></article>
-            <article class="hour-card"><h3 class="hour-time">4 PM</h3><span class="hour-icon" aria-hidden="true">🌤️</span><p class="hour-temp">16°</p></article>
-            <article class="hour-card"><h3 class="hour-time">5 PM</h3><span class="hour-icon" aria-hidden="true">☁️</span><p class="hour-temp">14°</p></article>
-            <article class="hour-card"><h3 class="hour-time">6 PM</h3><span class="hour-icon" aria-hidden="true">☁️</span><p class="hour-temp">13°</p></article>
+          <div class="hourly-row" id="hourly-row" tabindex="0" role="region" aria-label="Next 24 hours, scroll sideways"><!-- Filled by renderHourly() in script.js -->
           </div>
           <button class="scroll-button scroll-button--next" type="button" aria-label="Scroll hourly forecast right" data-scroll="1">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
@@ -118,19 +182,26 @@
 
     <!-- Right column -->
     <aside class="col-side">
-      <section class="widget widget--map" aria-labelledby="map-heading">
-        <h2 id="map-heading" class="section-title">Precipitation Map</h2>
-        <div class="map-card">
-          <div class="map-land"></div>
-          <div class="map-radar"></div>
-          <span class="map-pin" style="left: 46%; top: 44%">Seattle</span>
-          <span class="map-pin map-pin--muted" style="left: 60%; top: 72%">Tacoma</span>
-          <div class="map-legend">
+      <section class="widget widget--map" id="map-section" aria-labelledby="map-heading">
+        <h2 id="map-heading" class="section-title">Rain Radar <span class="section-tag" id="radar-time">Live</span></h2>
+        <div class="map-backdrop" id="map-backdrop" hidden></div>
+        <div class="map-card" id="map-card">
+          <div class="map-expanded-bar">
+            <h2 class="map-expanded-title" id="map-expanded-title">Rain Radar</h2>
+            <button type="button" class="panel-close" id="map-close" aria-label="Close full-screen map">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <button type="button" class="map-expand" id="map-expand" aria-label="Open full-screen map" title="Full screen" data-open-map>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+          <div class="map" id="map" role="region" aria-label="Map with rain radar around the selected city"></div>
+          <p class="map-fallback" id="map-fallback" hidden>The map couldn't load. Check your internet connection.</p>
+          <div class="map-legend" aria-hidden="true">
             <span>Light</span>
             <span class="map-legend-bar"></span>
             <span>Heavy</span>
           </div>
-          <div class="map-zoom" aria-hidden="true"><span>+</span><span>−</span></div>
         </div>
       </section>
 
@@ -140,11 +211,11 @@
           <div class="gauge-card">
             <svg class="gauge" viewBox="0 0 100 56" aria-hidden="true">
               <path class="gauge-track" d="M10 50a40 40 0 0 1 80 0"/>
-              <path class="gauge-fill gauge-fill--uv" d="M10 50a40 40 0 0 1 80 0" pathLength="100" style="stroke-dasharray: 27 100"/>
+              <path class="gauge-fill gauge-fill--uv" id="uv-fill" d="M10 50a40 40 0 0 1 80 0" pathLength="100" style="stroke-dasharray: 0 100; opacity: 0"/>
             </svg>
             <div class="gauge-value">
-              <strong>3</strong>
-              <span>Moderate</span>
+              <strong id="uv-value">–</strong>
+              <span id="uv-label">&nbsp;</span>
             </div>
           </div>
         </section>
@@ -154,12 +225,12 @@
           <div class="gauge-card">
             <svg class="gauge" viewBox="0 0 100 56" aria-hidden="true">
               <path class="gauge-track gauge-track--dashed" d="M10 50a40 40 0 0 1 80 0"/>
-              <path class="gauge-fill gauge-fill--sun" d="M10 50a40 40 0 0 1 80 0" pathLength="100" style="stroke-dasharray: 32 100"/>
-              <circle class="sun-dot" cx="28.6" cy="16.2" r="4.5"/>
+              <path class="gauge-fill gauge-fill--sun" id="sun-fill" d="M10 50a40 40 0 0 1 80 0" pathLength="100" style="stroke-dasharray: 0 100; opacity: 0"/>
+              <circle class="sun-dot" id="sun-dot" cx="10" cy="50" r="4.5" style="opacity: 0"/>
             </svg>
             <div class="sun-times">
-              <span><small>Rise</small>7:57</span>
-              <span><small>Set</small>16:29</span>
+              <span><small>Rise</small><span id="sunrise-time">--:--</span></span>
+              <span><small>Set</small><span id="sunset-time">--:--</span></span>
             </div>
           </div>
         </section>
@@ -167,19 +238,15 @@
 
       <section class="widget" aria-labelledby="forecast-heading">
         <h2 id="forecast-heading" class="section-title">7-Day Forecast</h2>
-        <ul class="daily-list" id="forecast-row">
-          <li class="daily-row is-today"><span class="daily-day">Today</span><span class="daily-icon" role="img" aria-label="Thunderstorm">⛈️</span><span class="daily-min">11°</span><span class="daily-bar"><i style="left: 13%; right: 40%"></i></span><span class="daily-max">18°</span></li>
-          <li class="daily-row"><span class="daily-day">Sat</span><span class="daily-icon" role="img" aria-label="Sunny">☀️</span><span class="daily-min">14°</span><span class="daily-bar"><i style="left: 33%; right: 0%"></i></span><span class="daily-max">24°</span></li>
-          <li class="daily-row"><span class="daily-day">Sun</span><span class="daily-icon" role="img" aria-label="Partly cloudy">⛅</span><span class="daily-min">13°</span><span class="daily-bar"><i style="left: 27%; right: 13%"></i></span><span class="daily-max">22°</span></li>
-          <li class="daily-row"><span class="daily-day">Mon</span><span class="daily-icon" role="img" aria-label="Rain">🌧️</span><span class="daily-min">10°</span><span class="daily-bar"><i style="left: 7%; right: 47%"></i></span><span class="daily-max">17°</span></li>
-          <li class="daily-row"><span class="daily-day">Tue</span><span class="daily-icon" role="img" aria-label="Cloudy">☁️</span><span class="daily-min">9°</span><span class="daily-bar"><i style="left: 0%; right: 60%"></i></span><span class="daily-max">15°</span></li>
-          <li class="daily-row"><span class="daily-day">Wed</span><span class="daily-icon" role="img" aria-label="Windy">🌬️</span><span class="daily-min">11°</span><span class="daily-bar"><i style="left: 13%; right: 33%"></i></span><span class="daily-max">19°</span></li>
-          <li class="daily-row"><span class="daily-day">Thu</span><span class="daily-icon" role="img" aria-label="Mostly clear">🌤️</span><span class="daily-min">13°</span><span class="daily-bar"><i style="left: 27%; right: 7%"></i></span><span class="daily-max">23°</span></li>
+        <ul class="daily-list" id="forecast-list">
+          <!-- Filled by renderForecast() in script.js -->
         </ul>
       </section>
     </aside>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="script.js"></script>
 </body>
 </html>
